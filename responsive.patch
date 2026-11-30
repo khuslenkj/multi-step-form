@@ -1,0 +1,138 @@
+diff --git a/app/page.tsx b/app/page.tsx
+index d5d5e92..84f81e9 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -6,7 +6,7 @@ import { FluxLinesFlow } from '@/components/FluxLines';
+ 
+ export default function Home() {
+   return (
+-<div className='w-full h-screen relatve flex justify-center items-center'>
++<div className='w-full min-h-screen relative flex justify-center items-center px-3 py-6 sm:px-0 sm:py-0'>
+   <Background/>
+   <GlassTemplate/>
+ </div>
+diff --git a/components/Background/Background.tsx b/components/Background/Background.tsx
+index 2505b95..5da53e4 100644
+--- a/components/Background/Background.tsx
++++ b/components/Background/Background.tsx
+@@ -4,7 +4,7 @@ export const Background = () => {
+ 
+   return (
+ 
+-    <div style={{ width: '100%', height: '100vh', position: 'absolute', backgroundColor: 'black'}}>
++    <div style={{ width: '100%', height: '100%', position: 'absolute', top: 0, left: 0, backgroundColor: 'black'}}>
+   <FluxLines
+     colors={["#ffffff","#ffffff","#ffffff"]}
+     glow={2}
+diff --git a/components/RegisterSteps/PersonalInfo.tsx b/components/RegisterSteps/PersonalInfo.tsx
+index 20e5240..75b4ffe 100644
+--- a/components/RegisterSteps/PersonalInfo.tsx
++++ b/components/RegisterSteps/PersonalInfo.tsx
+@@ -14,7 +14,7 @@ export const PersonalInfo = ({form}: formProps) => {
+         <div className='text-xs text-(--text-color-white) font-bold pb-2 pt-10'>STEP 1 OF 3</div>
+               <div className='text-3xl text-(--text-color-white) font-bold pb-1'>Let’s start with you.</div>
+               <div className='text-xs text-(--text-color-white) font-normal pb-6'>A few details to make this space your own.</div>
+-              <div className='flex gap-5 pb-2.5'>
++              <div className='flex flex-col min-[480px]:flex-row gap-5 pb-2.5'>
+                 <InputField Label='First Name' PlaceHolder='e.g. Alex' name='firstName' control={form.control}/>
+                 <InputField Label='Last Name' PlaceHolder='e.g. Morgan' name='lastName' control={form.control}/>
+               </div>
+diff --git a/components/glass/GlassTemplate.tsx b/components/glass/GlassTemplate.tsx
+index d4a912f..1f1d263 100644
+--- a/components/glass/GlassTemplate.tsx
++++ b/components/glass/GlassTemplate.tsx
+@@ -74,7 +74,8 @@ export const GlassTemplate = () => {
+ 
+   return (
+     <GlassSurface
+-      width={544}
++      width="100%"
++      className="max-w-136"
+       height={"auto"}
+       borderRadius={20}
+       distortionScale={-20}
+diff --git a/components/register/form/Form1.tsx b/components/register/form/Form1.tsx
+index c7f0a03..d3ef830 100644
+--- a/components/register/form/Form1.tsx
++++ b/components/register/form/Form1.tsx
+@@ -52,7 +52,7 @@ export const Form1 = ({
+           ← Back
+         </Button>
+         <Button
+-          className="cursor-pointer"
++          className={`cursor-pointer ${step === 0 ? "" : "flex-1 min-w-0 w-auto! sm:flex-none sm:w-100!"}`}
+           onClick={onSubmit}
+           size={step === 0 ? "lg" : "sm"}
+         >
+diff --git a/components/register/form/ProfileField.tsx b/components/register/form/ProfileField.tsx
+index 45747fb..073a8b6 100644
+--- a/components/register/form/ProfileField.tsx
++++ b/components/register/form/ProfileField.tsx
+@@ -61,16 +61,16 @@ export const ProfileField = ({ control, name }: InputProps) => {
+       <div className="w-full h-22.5 rounded-xl">
+         {picture ? (
+           <div className="w-full h-full flex items-center justify-between border-2 border-[#E2E8F0] rounded-xl">
+-            <div className="flex">
+-              <div className="size-16 rounded-full overflow-hidden ml-4">
++            <div className="flex min-w-0">
++              <div className="size-16 shrink-0 rounded-full overflow-hidden ml-4">
+                 <img
+                   src={picture}
+                   alt="Profile"
+                   style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                 />
+               </div>
+-              <div className="m-3 flex flex-col gap-y-1.5">
+-                <span className="text-sm text-[#FAF5FF] font-normal">
++              <div className="m-3 flex flex-col gap-y-1.5 min-w-0">
++                <span className="text-sm text-[#FAF5FF] font-normal truncate">
+                   {fileName}
+                 </span>
+                 <span
+@@ -84,7 +84,7 @@ export const ProfileField = ({ control, name }: InputProps) => {
+             <button
+               type="button"
+               onClick={handleRemovePicture}
+-              className="mr-8 cursor-pointer"
++              className="mr-4 sm:mr-8 cursor-pointer"
+             >
+               <X size={16} color="#45556C" />
+             </button>
+diff --git a/components/register/form/formheader.tsx b/components/register/form/formheader.tsx
+index fcc2a77..cb2dafc 100644
+--- a/components/register/form/formheader.tsx
++++ b/components/register/form/formheader.tsx
+@@ -11,11 +11,11 @@ export const FormHeader = ({step}: FormHeaderType) => {
+     <div>
+         <div className='flex items-center mb-2.5'>
+             <div className={`size-8 border border-[#007A55] bg-[#BE94FD] flex justify-center items-center rounded-2xl text-xs text-[#261432] font-bold`}>{step == 0 ? 1 : "✓"}</div>
+-            <div className="w-50 h-0.5 bg-black overflow-hidden">
++            <div className="flex-1 min-w-0 sm:flex-none sm:w-50 h-0.5 bg-black overflow-hidden">
+               <div className={`h-full bg-[#BE94FD]  transition-all duration-200 ease-in-out origin-left ${step > 0 ? "w-full" : "w-0"}`}></div>
+             </div>
+             <div className={`size-8 border flex justify-center items-center rounded-2xl transition-color duration-200 ease-in text-xs font-bold ${step > 0 ? "border-[#007A55] bg-[#BE94FD] text-[#261432]" : "border-[#E2E8F0] bg-transparent text-[#FAF5FF]"}`}>{step <= 1 && 2 || step > 1 && "✓"}</div>
+-            <div className="w-50 h-0.5 bg-black overflow-hidden">
++            <div className="flex-1 min-w-0 sm:flex-none sm:w-50 h-0.5 bg-black overflow-hidden">
+               <div className={`h-full bg-[#BE94FD] transition-all duration-200 ease-in-out origin-left ${step > 1 ? "w-full" : "w-0"}`}></div>
+             </div>
+             {/* <div className={`w-50 h-0.5 ${step > 1 ? "bg-[#BE94FD]" : "bg-black"}`}></div> */}
+@@ -23,15 +23,15 @@ export const FormHeader = ({step}: FormHeaderType) => {
+         </div>
+         <div className='flex justify-between relative'>
+           <div className='flex gap-x-1.5 items-center absolute'>
+-            <User size={16} color="#45556C" />
++            <User size={16} color="#45556C" className="hidden sm:block" />
+             <div className='text-xs text-[#FAF5FF] font-normal'>Persolan info</div>
+           </div>
+-          <div className='flex gap-x-1.5 items-center absolute left-50'>
+-            <Lock size={16} color="#45556C" />
++          <div className='flex gap-x-1.5 items-center absolute left-1/2 -translate-x-1/2 sm:translate-x-0 sm:left-50'>
++            <Lock size={16} color="#45556C" className="hidden sm:block" />
+             <div className='text-xs text-[#FAF5FF] font-normal'>Security</div>
+           </div>
+           <div className='flex gap-x-1.5 items-center absolute right-0'>
+-            <Camera size={16} color="#45556C" />
++            <Camera size={16} color="#45556C" className="hidden sm:block" />
+             <div className='text-xs text-[#FAF5FF] font-normal'>Profile</div>
+           </div>
+         </div>

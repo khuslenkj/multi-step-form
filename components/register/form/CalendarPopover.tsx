@@ -12,6 +12,11 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { Control, useController } from "react-hook-form"
+import { format as formatdatefns, parseISO, startOfToday, subYears } from "date-fns";
+
+const MIN_AGE = 13;
+
+const latestBirthDate = () => subYears(startOfToday(), MIN_AGE);
 
 type CalendarPopoverType = {
   control:Control,
@@ -25,6 +30,9 @@ export const CalendarPopover = ({control, name}: CalendarPopoverType) => {
 const handleGetDate = (date:Date|undefined)=>{
   onChange(date)
 }
+const isDateDisabled = (date: Date) => {
+    return date > latestBirthDate() || date < new Date(1900, 0);
+  };
 
 
   return (
@@ -36,7 +44,7 @@ const handleGetDate = (date:Date|undefined)=>{
     </div>
   </PopoverTrigger>
   <PopoverContent id={name}>
-    <CalendarBasic mode="single" className="rounded-lg border" selected={value} onSelect={handleGetDate}/>
+    <CalendarBasic autoFocus mode="single" className="rounded-lg border" selected={value} onSelect={handleGetDate} disabled={isDateDisabled} endMonth={latestBirthDate()}/>
     <div className="border-t px-3 py-2 text-sm text-muted-foreground">
           Selected:{" "}
           <span className="font-medium text-foreground">

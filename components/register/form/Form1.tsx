@@ -52,7 +52,7 @@ export const Form1 = ({
           ← Back
         </Button>
         <Button
-          className="cursor-pointer"
+          className={`cursor-pointer ${step === 0 ? "" : "flex-1 min-w-0 w-auto! sm:flex-none sm:w-100!"}`}
           onClick={onSubmit}
           size={step === 0 ? "lg" : "sm"}
         >

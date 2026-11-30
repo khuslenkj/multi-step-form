@@ -61,16 +61,16 @@ export const ProfileField = ({ control, name }: InputProps) => {
       <div className="w-full h-22.5 rounded-xl">
         {picture ? (
           <div className="w-full h-full flex items-center justify-between border-2 border-[#E2E8F0] rounded-xl">
-            <div className="flex">
-              <div className="size-16 rounded-full overflow-hidden ml-4">
+            <div className="flex min-w-0">
+              <div className="size-16 shrink-0 rounded-full overflow-hidden ml-4">
                 <img
                   src={picture}
                   alt="Profile"
                   style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 />
               </div>
-              <div className="m-3 flex flex-col gap-y-1.5">
-                <span className="text-sm text-[#FAF5FF] font-normal">
+              <div className="m-3 flex flex-col gap-y-1.5 min-w-0">
+                <span className="text-sm text-[#FAF5FF] font-normal truncate">
                   {fileName}
                 </span>
                 <span
@@ -84,7 +84,7 @@ export const ProfileField = ({ control, name }: InputProps) => {
             <button
               type="button"
               onClick={handleRemovePicture}
-              className="mr-8 cursor-pointer"
+              className="mr-4 sm:mr-8 cursor-pointer"
             >
               <X size={16} color="#45556C" />
             </button>

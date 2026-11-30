@@ -74,7 +74,8 @@ export const GlassTemplate = () => {
 
   return (
     <GlassSurface
-      width={544}
+      width="100%"
+      className="max-w-136"
       height={"auto"}
       borderRadius={20}
       distortionScale={-20}
