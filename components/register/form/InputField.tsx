@@ -1,28 +1,32 @@
 import {
   Field,
-  FieldDescription,
   FieldLabel,
+  FieldError
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { Control, useController } from "react-hook-form"
 
 type InputProps = {
     Label: string
-    Type: string
     PlaceHolder: string
     name:string
+    control: Control
 }
 
 export const InputField = (props: InputProps) => {
-    const {Label, Type, PlaceHolder, name} = props
+    const {Label, PlaceHolder, name, control} = props
+    const {field, fieldState} = useController({control, name})
+
   return (
-    <Field>
+    <Field className={fieldState.invalid?"text-red-600 gap-2" : "gap-2"}>
       <FieldLabel htmlFor="input-field-username">{Label}</FieldLabel>
       <Input
-        id="input-field-username"
-        type={Type}
+        id={field.name}
         placeholder={PlaceHolder}
-        name={name}
-      />
+        {...field}
+        autoComplete="off"
+        />
+      <FieldError >{fieldState.error?.message}</FieldError>
     </Field>
   )
 }
